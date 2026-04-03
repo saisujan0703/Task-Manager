@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background grid lines -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+
+    <!-- ── Header ── -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-dot"></div>
+        <h1 class="app-title">TASKS</h1>
+      </div>
+      <div class="header-stats">
+        <span class="stat-chip" id="total-count">00 total</span>
+        <span class="stat-chip accent" id="done-count">00 done</span>
+      </div>
+    </header>
+
+    <!-- ── Add Task ── -->
+    <section class="add-section">
+      <div class="input-row">
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="New task…"
+          maxlength="200"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="add-btn" class="btn btn-add" aria-label="Add task">
+          <span class="btn-label">ADD</span>
+          <svg class="btn-icon" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <!-- Inline error -->
+      <p class="input-error" id="input-error" aria-live="polite"></p>
+    </section>
+
+    <!-- ── Filter Tabs ── -->
+    <nav class="filter-bar" role="tablist">
+      <button class="filter-btn active" data-filter="all"       role="tab">All</button>
+      <button class="filter-btn"        data-filter="active"    role="tab">Active</button>
+      <button class="filter-btn"        data-filter="completed" role="tab">Done</button>
+    </nav>
+
+    <!-- ── Task List ── -->
+    <main class="task-area">
+
+      <!-- Loading skeletons -->
+      <ul class="task-list" id="skeleton-list" aria-hidden="true">
+        <li class="task-card skeleton"></li>
+        <li class="task-card skeleton" style="--delay:.08s"></li>
+        <li class="task-card skeleton" style="--delay:.16s"></li>
+      </ul>
+
+      <!-- Real task list -->
+      <ul class="task-list" id="task-list" role="list"></ul>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">[ ]</div>
+        <p class="empty-title">Nothing here.</p>
+        <p class="empty-sub">Add a task above to get started.</p>
+      </div>
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer class="app-footer">
+      <span>TASK MANAGER</span>
+      <button class="clear-btn" id="clear-done-btn">Clear done</button>
+    </footer>
+
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
