@@ -53,7 +53,7 @@ http://localhost:3000
 
 2. Install Node.js & Clone Project
 
-git clone <repo-url>
+git clone <https://github.com/saisujan0703/Task-Manager.git>
 cd Task-Manager
 npm install
 node server.js
@@ -82,12 +82,6 @@ location / {
 Restart:
 
 sudo systemctl restart nginx
-
-
- Screenshots
-
-(Add your project screenshots here)
-
 
  Learning Outcomes
 
